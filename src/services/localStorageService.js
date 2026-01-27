@@ -1,5 +1,3 @@
-import userService from "./userService.js";
-
 const localStorageService = {
 
     setUserDataParam(user, key, value) {
@@ -18,29 +16,6 @@ const localStorageService = {
             return localStorage.getItem('userData')?.[user.email]?.[key];
         }
         return null;
-    },
-
-    async getLoggedInUser() {
-        const userStr = localStorage.getItem('loggedInUser');
-
-        if (userStr === null || userStr === '' || userStr === 'null' || userStr === 'undefined' ) {
-            return null;
-        }
-
-        const {email, password} = JSON.parse(localStorage.getItem('loggedInUser'));
-
-        const users = await userService.getUsersByFields({
-            email: email,
-            password: password,
-        });
-
-        return users[0];
-    },
-
-    setLoggedInUser(user) {
-        if (user) {
-            localStorage.setItem('loggedInUser', JSON.stringify(user));
-        }
     },
 
     syncPostStatisticsToStorage(user, key, isActive, postId) {
@@ -63,7 +38,6 @@ const localStorageService = {
     getTheme() {
         return JSON.parse(localStorage.getItem('theme') || null)
     },
-
 
 };
 

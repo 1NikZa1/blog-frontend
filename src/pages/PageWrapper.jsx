@@ -2,7 +2,6 @@ import {useContext, useEffect} from 'react';
 import {Outlet, useLocation, useNavigate} from "react-router-dom";
 import ErrorBoundary from "../components/ErrorBoundary.jsx";
 import ErrorMessage from "../components/ErrorMessage.jsx";
-import localStorageService from "../services/localStorageService.js";
 import Header from "../components/Header.jsx";
 import './styles/PageWrapper.css'
 import {AppContext} from "../App.jsx";
@@ -22,7 +21,6 @@ const PageWrapper = () => {
 
     useEffect(() => {
         if (user) {
-            localStorageService.setLoggedInUser(user);
             setFavorites(user.favorites ? user.favorites : [])
         }
     }, [user]);

@@ -39,14 +39,13 @@ const Login = ({isLogin}) => {
         setIsLoading(true);
 
         try {
-            const user = await validationService.validateLoginForm(
-                loginFormRef.current,
-                isLogin,
-                setErrors,
-            );
-
             if (loginFormRef.current.checkValidity()) {
                 if (isLogin) {
+                    const user = await validationService.validateLoginForm(
+                        loginFormRef.current,
+                        isLogin,
+                        setErrors,
+                    );
                     setUser(user);
                     toast.success("You've logged in successfully!")
                     navigate('/blog');

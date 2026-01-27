@@ -1,7 +1,7 @@
 import {createContext, useEffect, useState} from "react";
-import localStorageService from "./services/localStorageService.js";
 import themeService from "./services/themeService.js";
 import Routing from "./pages/Routing.jsx";
+import userService from "./services/userService.js";
 
 const AppContext = createContext();
 
@@ -22,10 +22,9 @@ function App() {
         setFavorites,
     };
 
-    useEffect(() => {
+    useEffect( () => {
         async function fetchUser() {
-            const loggedInUser = await localStorageService.getLoggedInUser();
-            localStorageService.setLoggedInUser(user);
+            const loggedInUser = (await userService.getCurrentUser()).user;
             if(loggedInUser){
                 setUser(loggedInUser);
             }

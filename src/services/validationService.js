@@ -7,22 +7,19 @@ const validationService = {
 
         const {email, password} = form;
 
-        const users = await userService.getUsersByFields({
+        const user = (await userService.getUsersByFields({
             email: email.value,
-            ...(isLogin && {password: password.value}),
-        });
+            password: password.value,
+        }))?.user;
 
-        if (isLogin) {
-            if (!users[0]) {
-                this.setFieldError(password, 'Wrong login or password', setErrors);
-            }
-        } else {
-            if (users[0]) {
-                this.setFieldError(email, 'User with such an email already exists', setErrors);
-            }
+        if (isLogin && !user) {
+            this.setFieldError(password, 'Wrong login or password', setErrors);
+        }
+        if (!isLogin && user) {
+            this.setFieldError(email, 'User with such an email already exists', setErrors);
         }
 
-        return users[0];
+        return user;
     },
 
     async validatePostEditForm(form, setErrors) {

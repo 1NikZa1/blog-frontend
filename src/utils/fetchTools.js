@@ -5,7 +5,7 @@ const fetchTools = {
         Object.entries(params)
             .forEach(([key, value]) => value && urlObj.searchParams.append(key, value));
 
-        const response = await fetch(urlObj);
+        const response = await fetch(urlObj, {credentials: 'include'});
         return await response.json();
     },
 
@@ -14,7 +14,11 @@ const fetchTools = {
 
         const response = await fetch(url, {
             method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
             body: JSON.stringify(objToCreate),
+            credentials: 'include',
         });
 
         return await response.json();
@@ -25,6 +29,7 @@ const fetchTools = {
         const response = await fetch(`${url}/${id}`, {
             method: 'PATCH',
             body: JSON.stringify(objToModify),
+            credentials: 'include'
         });
 
         return await response.json();
@@ -33,6 +38,7 @@ const fetchTools = {
     async deleteResource(url, id) {
         const response = await fetch(`${url}/${id}`, {
             method: 'DELETE',
+            credentials: 'include'
         });
 
         return await response.json();

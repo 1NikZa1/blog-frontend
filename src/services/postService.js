@@ -1,7 +1,7 @@
 import fetchTools from '../utils/fetchTools.js';
 import userService from "./userService.js";
 
-const POSTS_URL = 'http://localhost:3000/posts';
+const POSTS_URL = 'http://localhost:8080/posts';
 
 const postService = {
 
@@ -32,7 +32,7 @@ const postService = {
 
         try {
             console.log(urlObj)
-            const response = await fetch(urlObj);
+            const response = await fetch(urlObj, {credentials: 'include'});
             const data = await response.json();
 
             result.data = data.data;
@@ -54,7 +54,7 @@ const postService = {
 
                 const url = `${POSTS_URL}/${id}`;
 
-                const response = await fetch(url);
+                const response = await fetch(url, {credentials: 'include'});
 
                 if (!response.ok) {
                     throw new Error(`Error loading post with ID: ${id}`);
