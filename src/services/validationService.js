@@ -5,11 +5,12 @@ const validationService = {
     async validateLoginForm(form, isLogin, setErrors) {
         if (!this.prepareForm(form, setErrors)) return;
 
-        const {email, password} = form;
+        const {email, password, rememberMe} = form;
 
         const user = (await userService.getUsersByFields({
             email: email.value,
             password: password.value,
+            rememberMe: rememberMe.checked,
         }))?.user;
 
         if (isLogin && !user) {

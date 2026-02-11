@@ -12,7 +12,7 @@ const Login = ({isLogin}) => {
     const navigate = useNavigate();
     const {setUser} = useContext(AppContext);
 
-    const [values, setValues] = useState({email: '', password: ''});
+    const [values, setValues] = useState({email: '', password: '', rememberMe: false});
     const [errors, setErrors] = useState({});
 
     const [isLoading, setIsLoading] = useState(false);
@@ -30,7 +30,8 @@ const Login = ({isLogin}) => {
 
     function handleValueChange(e) {
         const input = e.target;
-        setValues((prev) => ({...prev, [input.name]: input.value}));
+        const value = input.type === 'checkbox' ? input.checked : input.value;
+        setValues((prev) => ({...prev, [input.name]: value}));
     }
 
     async function handleSubmit(e) {
@@ -129,6 +130,19 @@ const Login = ({isLogin}) => {
                             )}
                         </div>
                     </div>
+                    {isLogin && (
+                        <div>
+                            <label>
+                                <input
+                                    type="checkbox"
+                                    name="rememberMe"
+                                    checked={values.rememberMe}
+                                    onChange={handleValueChange}
+                                />
+                                <span>Remember me</span>
+                            </label>
+                        </div>
+                    )}
                     <div className="login-legend">
                         {msg}
                         <Link to={isLogin ? '/signup' : '/login'}>here</Link>

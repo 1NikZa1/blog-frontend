@@ -29,6 +29,9 @@ const fetchTools = {
         const response = await fetch(`${url}/${id}`, {
             method: 'PATCH',
             body: JSON.stringify(objToModify),
+            headers: {
+                'Content-Type': 'application/json'
+            },
             credentials: 'include'
         });
 
