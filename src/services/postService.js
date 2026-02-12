@@ -43,34 +43,19 @@ const postService = {
         return result;
     },
 
-    async getFavoritePosts(ids) {
+    async getFavoritePosts() {
+        const response = await fetch(`${POSTS_URL}/favorites/me`, {credentials: 'include'});
+        return await response.json();
+    },
 
-        const response = {}
-
-        try {
-            const posts = [];
-
-            for (const id of ids) {
-
-                const url = `${POSTS_URL}/${id}`;
-
-                const response = await fetch(url, {credentials: 'include'});
-
-                if (!response.ok) {
-                    throw new Error(`Error loading post with ID: ${id}`);
-                }
-
-                const data = await response.json();
-
-                posts.push(data);
-            }
-
-            response.data = posts
-
-        } catch (err) {
-            response.error = 'Error loading featured posts';
-        }
-        return response;
+    async toggleFavoritePost(id) {
+        await fetch(`${POSTS_URL}/${id}/favorite`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            credentials: 'include'
+        });
     },
 
 

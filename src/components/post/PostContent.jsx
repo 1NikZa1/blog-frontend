@@ -3,7 +3,6 @@ import {AppContext} from "../../App.jsx";
 import validationService from "../../services/validationService.js";
 import toast from "react-hot-toast";
 import postService from "../../services/postService.js";
-import userService from "../../services/userService.js";
 import PostControls from "./PostControls.jsx";
 import './styles/PostContent.css'
 import clsx from "clsx";
@@ -21,7 +20,7 @@ const PostContent = ({post, setIsLoading, setIsDeleted}) => {
         text: values.text,
     });
 
-    const [isFavorite, setIsFavorite] = useState(favorites.includes(post.id));
+    const [isFavorite, setIsFavorite] = useState(favorites.map(f => f.id).includes(post.id));
 
     const [isEdit, setIsEdit] = useState(false);
     const [errors, setErrors] = useState({});
@@ -87,14 +86,19 @@ const PostContent = ({post, setIsLoading, setIsDeleted}) => {
             setIsLoading(true);
 
             try {
-                await postService.updatePost({
+                const success = (await postService.updatePost({
                     id: post.id,
                     title: formValues.title,
                     text: formValues.text,
-                });
+                })).success;
 
-                toast.success(`Post ${post.title} updated successfully!`);
-                setValues((prev) => ({...prev, ...formValues}));
+                if (success) {
+                    toast.success(`Post ${post.title} updated successfully!`);
+                    setValues((prev) => ({...prev, ...formValues}));
+                } else {
+                    toast.error(`Post ${post.title} was not updated!`);
+                }
+
                 setIsEdit(false);
             } catch {
                 toast.error(`Error updatinng post ${post.title}!`);
@@ -114,7 +118,7 @@ const PostContent = ({post, setIsLoading, setIsDeleted}) => {
         setIsFavorite(!isFavorite);
         setFavorites(updatedFavorites);
 
-        userService.updateUser({id: user.id, favorites: updatedFavorites})
+        postService.toggleFavoritePost(post.id)
             .catch(() => toast.error(`Error updating favorites for user ${user?.email}!`));
     }
 
