@@ -32,31 +32,48 @@ const Login = ({isLogin}) => {
         const input = e.target;
         const value = input.type === 'checkbox' ? input.checked : input.value;
         setValues((prev) => ({...prev, [input.name]: value}));
+
+        if (errors[input.name]) {
+            setErrors((prev) => ({ ...prev, [input.name]: '' }));
+        }
     }
 
     async function handleSubmit(e) {
         e.preventDefault();
-
+        setErrors({});
         setIsLoading(true);
-
         try {
-            if (loginFormRef.current.checkValidity()) {
+            if (loginFormRef.current) {
+                Array.from(loginFormRef.current.elements).forEach(element => {
+                    if (element.setCustomValidity) {
+                        element.setCustomValidity('');
+                    }
+                });
+            }
+
+            const isValid = loginFormRef.current.checkValidity();
+
+            if (isValid) {
+                let user;
                 if (isLogin) {
-                    const user = await validationService.validateLoginForm(
+                    user = await validationService.validateLoginForm(
                         loginFormRef.current,
                         isLogin,
                         setErrors,
                     );
                     setUser(user);
-                    toast.success("You've logged in successfully!")
-                    navigate('/blog');
                 } else {
-                    const newUser = await userService.createUser(
+                    user = await userService.createUser(
                         values.email,
                         values.password,
+                        values.rememberMe
                     );
-                    setUser(newUser);
                     toast.success("You've created a user successfully!");
+                }
+
+                if (user) {
+                    setUser(user);
+                    toast.success(isLogin ? "You've logged in successfully!" : "You've created a user successfully!")
                     navigate('/blog');
                 }
             }
@@ -130,19 +147,17 @@ const Login = ({isLogin}) => {
                             )}
                         </div>
                     </div>
-                    {isLogin && (
-                        <div>
-                            <label>
-                                <input
-                                    type="checkbox"
-                                    name="rememberMe"
-                                    checked={values.rememberMe}
-                                    onChange={handleValueChange}
-                                />
-                                <span>Remember me</span>
-                            </label>
-                        </div>
-                    )}
+                    <div>
+                        <label>
+                            <input
+                                type="checkbox"
+                                name="rememberMe"
+                                checked={values.rememberMe}
+                                onChange={handleValueChange}
+                            />
+                            <span>Remember me</span>
+                        </label>
+                    </div>
                     <div className="login-legend">
                         {msg}
                         <Link to={isLogin ? '/signup' : '/login'}>here</Link>
