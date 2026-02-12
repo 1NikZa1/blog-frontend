@@ -2,8 +2,16 @@ import {createContext, useEffect, useState} from "react";
 import themeService from "./services/themeService.js";
 import Routing from "./pages/Routing.jsx";
 import userService from "./services/userService.js";
+import postService from "./services/postService.js";
 
-const AppContext = createContext();
+const AppContext = createContext({
+    user: {},
+    setUser: () => {},
+    theme: 'light',
+    setTheme: () => {},
+    favorites: [],
+    setFavorites: () => {},
+});
 
 function App() {
 
@@ -12,17 +20,23 @@ function App() {
     const [favorites, setFavorites] = useState([]);
 
     const userContextObj = {
-        user,
+        user: user,
         setUser,
-
-        theme,
+        theme: theme,
         setTheme,
-
-        favorites,
+        favorites: favorites,
         setFavorites,
     };
 
-    useEffect( () => {
+
+    async function fetchFavorites() {
+        const posts = (await postService.getFavoritePosts()).data;
+        if (posts) {
+            setFavorites(posts);
+        }
+    }
+
+    useEffect(() => {
         async function fetchUser() {
             const loggedInUser = (await userService.getCurrentUser()).user;
             if(loggedInUser){
@@ -31,6 +45,7 @@ function App() {
         }
 
         fetchUser();
+        fetchFavorites();
         setTheme(themeService.getTheme())
     }, []);
 
