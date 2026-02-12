@@ -4,6 +4,7 @@ import {Link, NavLink, useNavigate} from 'react-router-dom';
 import './styles/Header.css';
 import {AppContext} from "../App.jsx";
 import ThemeToggle from "./ThemeToggle.jsx";
+import userService from "../services/userService.js";
 
 const Header = () => {
     const {user, setUser} = useContext(AppContext);
@@ -11,8 +12,8 @@ const Header = () => {
 
     const navRef = useRef();
 
-    function handleLogout() {
-        localStorage.removeItem('loggedInUser');
+    async function handleLogout() {
+        await userService.logout();
         setUser();
         navigate('/login');
     }
