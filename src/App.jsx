@@ -28,24 +28,22 @@ function App() {
         setFavorites,
     };
 
-
-    async function fetchFavorites() {
-        const posts = (await postService.getFavoritePosts()).data;
-        if (posts) {
-            setFavorites(posts);
-        }
-    }
-
     useEffect(() => {
         async function fetchUser() {
-            const loggedInUser = (await userService.getCurrentUser()).user;
+            const loggedInUser = (await userService.getCurrentUser(true)).user;
             if(loggedInUser){
                 setUser(loggedInUser);
             }
         }
 
-        fetchUser();
-        fetchFavorites();
+        async function fetchFavorites() {
+            const posts = (await postService.getFavoritePosts(true)).data;
+            if (posts) {
+                setFavorites(posts);
+            }
+        }
+
+        fetchUser().then(() => fetchFavorites());
         setTheme(themeService.getTheme())
     }, []);
 

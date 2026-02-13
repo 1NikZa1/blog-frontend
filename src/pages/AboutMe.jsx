@@ -2,7 +2,6 @@ import {useEffect, useState} from 'react';
 import postService from "../services/postService.js";
 import Spinner from "../components/Spinner.jsx";
 import './styles/AboutMe.css';
-import toast from "react-hot-toast";
 import PostSlider from "../components/PostSlider.jsx";
 
 const AboutMe = () => {
@@ -15,9 +14,7 @@ const AboutMe = () => {
             const response = await postService.getPosts({sort: 'views', order: 'desc'}, 1, 3);
             setIsLoading(false);
 
-            if (response.error) {
-                toast.error('error loading posts');
-            } else if (response.data) {
+            if (response.data) {
                 setPostList(response.data);
             }
         };

@@ -1,37 +1,40 @@
 import fetchTools from '../utils/fetchTools.js';
 
-const USERS_URL = 'http://localhost:8080/users';
+const USERS_URL = 'http://localhost:8080/api/users';
 
 const userService = {
     async getAllUsers() {
-        return (await fetchTools.getResource(USERS_URL)).users;
+        const data = await fetchTools.getResource(USERS_URL);
+        return data.users;
     },
 
-    async getCurrentUser() {
-        return await fetchTools.getResource(`${USERS_URL}/me`);
+    async getCurrentUser(silent) {
+        return fetchTools.getResource(`${USERS_URL}/me`, {}, silent);
     },
 
-    async getUsersByFields(fields) {
-        return await fetchTools.createResource(`${USERS_URL}/login`, fields);
+    async login(fields) {
+        return fetchTools.createResource(`${USERS_URL}/login`, fields);
     },
 
     async createUser(email, password, rememberMe) {
         const newUser = {email, password, rememberMe}
-        return await fetchTools.createResource(`${USERS_URL}/signup`, newUser)
+        return fetchTools.createResource(`${USERS_URL}/signup`, newUser)
     },
 
     async updateUser(user) {
-        return await fetchTools.updateResource(USERS_URL, user.id, user)
+        return fetchTools.updateResource(USERS_URL, user.id, user)
+    },
+
+    async forgotPassword(email) {
+        return fetchTools.createResource(`${USERS_URL}/forgot-password`, {email});
+    },
+
+    async resetPassword(token, password) {
+        return fetchTools.createResource(`${USERS_URL}/reset-password/${token}`, {password});
     },
 
     async logout() {
-        return await fetch(`${USERS_URL}/logout`, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            credentials: 'include',
-        });
+        return fetchTools.createResource(`${USERS_URL}/logout`, {});
     },
 };
 

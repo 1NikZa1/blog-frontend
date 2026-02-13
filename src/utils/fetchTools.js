@@ -1,12 +1,27 @@
+import toast from "react-hot-toast";
+
+const handleResponse = async (response, silent = false) => {
+    const data = await response.json().catch(() => ({}));
+    if (!response.ok) {
+        const message = data.message || "Server error";
+        if (!silent) {
+            toast.error(message);
+        }
+        throw new Error(message);
+    }
+    return data;
+};
+
+
 const fetchTools = {
-    async getResource(url, params = {}) {
+    async getResource(url, params = {}, silent = false) {
         const urlObj = new URL(url);
 
         Object.entries(params)
             .forEach(([key, value]) => value && urlObj.searchParams.append(key, value));
 
         const response = await fetch(urlObj, {credentials: 'include'});
-        return await response.json();
+        return handleResponse(response, silent);
     },
 
 
@@ -21,7 +36,7 @@ const fetchTools = {
             credentials: 'include',
         });
 
-        return await response.json();
+        return handleResponse(response);
     },
 
     async updateResource(url, id, objToModify) {
@@ -35,7 +50,7 @@ const fetchTools = {
             credentials: 'include'
         });
 
-        return await response.json();
+        return handleResponse(response);
     },
 
     async deleteResource(url, id) {
@@ -44,7 +59,7 @@ const fetchTools = {
             credentials: 'include'
         });
 
-        return await response.json();
+        return handleResponse(response);
     },
 }
 

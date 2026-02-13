@@ -1,13 +1,10 @@
 import fetchTools from '../utils/fetchTools.js';
-import userService from "./userService.js";
 
-const POSTS_URL = 'http://localhost:8080/posts';
+const POSTS_URL = 'http://localhost:8080/api/posts';
 
 const postService = {
 
     async getPosts(searchParams, page, limit) {
-        const result = {};
-
         const params = {};
 
         if (searchParams?.query) {
@@ -31,57 +28,39 @@ const postService = {
         });
 
         try {
-            console.log(urlObj)
-            const response = await fetch(urlObj, {credentials: 'include'});
-            const data = await response.json();
+            const data = await fetchTools.getResource(POSTS_URL, params);
 
-            result.data = data.data;
-            result.lastPage = data.last;
+            return {
+                data: data.data,
+                lastPage: data.last
+            };
         } catch (err) {
-            result.error = 'Error loading data';
+            return {error: err.message};
         }
-        return result;
     },
 
-    async getFavoritePosts() {
-        const response = await fetch(`${POSTS_URL}/favorites/me`, {credentials: 'include'});
-        return await response.json();
+    async getFavoritePosts(silent) {
+        return fetchTools.getResource(`${POSTS_URL}/favorites/me`, {}, silent);
     },
 
     async toggleFavoritePost(id) {
-        await fetch(`${POSTS_URL}/${id}/favorite`, {
-            method: 'POST',
-            headers: {
-                'Content-Type': 'application/json'
-            },
-            credentials: 'include'
-        });
+        return fetchTools.createResource(`${POSTS_URL}/${id}/favorite`, {});
     },
 
-
     async getPostsByFields(fields) {
-        return await fetchTools.getResource(POSTS_URL, fields);
+        return fetchTools.getResource(POSTS_URL, fields);
     },
 
     async deletePost(postId) {
-        const users = await userService.getAllUsers()
-
-        users.forEach(user => {
-            if (user.favorites.includes(postId)) {
-                const updatedFavorites = user.favorites.filter(id => id !== postId);
-
-                userService.updateUser({id: user.id, favorites: updatedFavorites})
-            }
-        });
-        return await fetchTools.deleteResource(POSTS_URL, postId)
+        return fetchTools.deleteResource(POSTS_URL, postId)
     },
 
     async createPost(post) {
-        return await fetchTools.createResource(POSTS_URL, post)
+        return fetchTools.createResource(POSTS_URL, post)
     },
 
     async updatePost(post) {
-        return await fetchTools.updateResource(POSTS_URL, post.id, post)
+        return fetchTools.updateResource(POSTS_URL, post.id, post)
     },
 };
 

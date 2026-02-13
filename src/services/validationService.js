@@ -7,7 +7,7 @@ const validationService = {
 
         const {email, password, rememberMe} = form;
 
-        const user = (await userService.getUsersByFields({
+        const user = (await userService.login({
             email: email.value,
             password: password.value,
             rememberMe: rememberMe.checked,

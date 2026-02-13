@@ -95,13 +95,9 @@ const PostContent = ({post, setIsLoading, setIsDeleted}) => {
                 if (success) {
                     toast.success(`Post ${post.title} updated successfully!`);
                     setValues((prev) => ({...prev, ...formValues}));
-                } else {
-                    toast.error(`Post ${post.title} was not updated!`);
                 }
 
                 setIsEdit(false);
-            } catch {
-                toast.error(`Error updatinng post ${post.title}!`);
             } finally {
                 setIsLoading(false);
             }
@@ -118,8 +114,7 @@ const PostContent = ({post, setIsLoading, setIsDeleted}) => {
         setIsFavorite(!isFavorite);
         setFavorites(updatedFavorites);
 
-        postService.toggleFavoritePost(post.id)
-            .catch(() => toast.error(`Error updating favorites for user ${user?.email}!`));
+        postService.toggleFavoritePost(post.id);
     }
 
     return (

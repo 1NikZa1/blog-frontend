@@ -33,8 +33,6 @@ const PostControls = ({
             removeFromFavorite(post.id);
             setIsDeleted(true);
             toast.success(`Post ${post.title} deleted successfully!`);
-        } catch {
-            toast.error(`Error deleting post ${post.title}!.`);
         } finally {
             setIsLoading(false);
         }

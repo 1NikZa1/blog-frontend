@@ -54,9 +54,6 @@ const NewPost = () => {
             newPostFormRef.current['post-text'].value = '';
 
             toast.success(`You've successfully created post ${createdPost.title}!`);
-        } catch {
-            toast.error('error creating new post!');
-            return;
         } finally {
             setIsLoading(false);
         }
