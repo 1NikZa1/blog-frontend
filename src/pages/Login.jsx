@@ -77,8 +77,6 @@ const Login = ({isLogin}) => {
                     navigate('/blog');
                 }
             }
-        } catch {
-            toast.error(`Error ${isLogin ? 'authenticating' : 'creating'} a user!`);
         } finally {
             setIsLoading(false);
         }
@@ -162,6 +160,9 @@ const Login = ({isLogin}) => {
                         {msg}
                         <Link to={isLogin ? '/signup' : '/login'}>here</Link>
                         {'!'}
+                    </div>
+                    <div className="login-legend">
+                        <Link to={'/forgot-password'}>Forgot Password</Link>
                     </div>
                     <div className="login-submit">
                         <button type="submit" className="login-submit">

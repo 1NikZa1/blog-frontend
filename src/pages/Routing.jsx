@@ -7,6 +7,8 @@ import PageWrapper from "./PageWrapper.jsx";
 
 const Blog = lazy(() => import('./Blog.jsx'));
 const Login = lazy(() => import('./Login.jsx'));
+const ForgotPassword = lazy(() => import('./ForgotPassword.jsx'));
+const ResetPassword = lazy(() => import('./ResetPassword.jsx'))
 const NewPost = lazy(() => import('./NewPost.jsx'));
 const Favorites = lazy(() => import('./Favorites.jsx'));
 const AboutMe = lazy(() => import('./AboutMe.jsx'));
@@ -87,6 +89,20 @@ const Routing = ({user}) => {
                                 <Login key={"key_2"} isLogin={false}/>
                             </Suspense>
                         }
+                    />
+                    <Route path="forgot-password"
+                           element={
+                               <Suspense fallback={<Spinner/>}>
+                                   <ForgotPassword/>
+                               </Suspense>
+                           }
+                    />
+                    <Route path="reset-password/:token"
+                           element={
+                               <Suspense fallback={<Spinner/>}>
+                                   <ResetPassword/>
+                               </Suspense>
+                           }
                     />
                     <Route path="*" element={<NotFound/>}/>
                 </Route>
